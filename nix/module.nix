@@ -248,6 +248,14 @@ in
 
     systemd.services.hoyofall-singbox-refresh = lib.mkIf (singbox.enable && singbox.restartOnChange) {
       description = "Re-inject the hoyofall fragment and restart ${singbox.service}";
+      # Order the *service* after hoyofall, not the path unit. A path unit is
+      # implicitly before paths.target, and hoyofall is after network-online,
+      # which pulls in NetworkManager, which is after basic.target: putting
+      # After=hoyofall.service on the path unit closes an ordering cycle
+      # (basic -> paths -> path -> hoyofall -> network-online -> NM -> basic)
+      # and systemd deletes network-online.target, taking down services that
+      # Require it. PathChanged works fine without it.
+      after = [ "hoyofall.service" ];
       serviceConfig = {
         Type = "oneshot";
         ExecStart = "${refreshScript}";
@@ -256,7 +264,6 @@ in
 
     systemd.paths.hoyofall-singbox-refresh = lib.mkIf (singbox.enable && singbox.restartOnChange) {
       wantedBy = [ "multi-user.target" ];
-      after = [ "hoyofall.service" ];
       pathConfig.PathChanged = runtimePath;
     };
 

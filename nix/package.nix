@@ -22,7 +22,7 @@ let
   # pnpm version changes, since its store format is not stable across versions
   # (we pin pnpm to an exact version in nix/pnpm.nix for exactly this reason).
   pnpmDepsHashes = {
-    default = "sha256-BezhWar7w+CcLo97KpkEPH8UACTcr4lxY2opxoaOKXA=";
+    default = "sha256-Us0imYbYrRTRYPUrVnKeqFIEYJLyRGzZLzWeMujh1/E=";
     # x86_64-linux = "sha256-…";
     # aarch64-linux = "sha256-…";
     # x86_64-darwin = "sha256-…";
